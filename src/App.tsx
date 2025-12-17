@@ -50,12 +50,12 @@ function Main({ dishes }: { dishes: { id: number; title: string }[] }) {
 }
 
 function App() {
-	const [status, setStatus] = useState("Open");
+	const [status, setStatus] = useState(true);
 	
 	return (
 		<>
-			<h1>The restaurant is currently {status}.</h1>
-			<button onClick={() => setStatus("Closed")}>Close Restaurant</button>
+			<h1>The restaurant is currently {status ? "Open" : "Closed"}.</h1>
+			<button onClick={() => setStatus(!status)}>{status ? "Close" : "Open"} Restaurant</button>
 			<Header name="Alex" year={new Date().getFullYear()} />
 			<Main dishes={dishObjects} />
 		</>
