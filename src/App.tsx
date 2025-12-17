@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useReducer } from "react";
 import "./App.css";
 import chef from "./images/chef.jpg";
 
@@ -53,17 +53,17 @@ function Main({ dishes, openStatus, onStatus }: { dishes: { id: number; title: s
 }
 
 function App() {
-	const [status, setStatus] = useState(true);
-	
+	// const [status, setStatus] = useState(true);
+	const [status, toggle] = useReducer((status) => ! status, true);
 	return (
 		<>
 			<h1>The restaurant is currently {status ? "Open" : "Closed"}.</h1>
-			<button onClick={() => setStatus(!status)}>{status ? "Close" : "Open"} Restaurant</button>
+			<button onClick={toggle}>{status ? "Close" : "Open"} Restaurant</button>
 			<Header name="Alex" year={new Date().getFullYear()} />
 			<Main
 				dishes={dishObjects}
 				openStatus={status}
-				onStatus={setStatus}
+				onStatus={toggle}
 				/>
 		</>
 	);
