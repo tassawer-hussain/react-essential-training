@@ -9,13 +9,30 @@ function Header( { name, year }: { name: string, year: number } ) {
 	)
 }
 
+
+const items = [
+	"Macroni and Cheese",
+	"Salmon and Potatoes",
+	"Tofu with Vegetables",
+	"Minestrones Soup",
+];
+
+
+function Main( { dishes }: { dishes: string[] } ) {
+	return (
+		<ul>
+			{dishes.map((dish, index) => (
+				<li style={{ listStyleType: "none" }} key={index}>{dish}</li>
+			))}
+		</ul>
+	)
+}
+
 function App() {
 	return (
 		<>
 			<Header name="Alex" year={new Date().getFullYear()} />
-			<main>
-				<h2>We serve the most delicious food around</h2>
-			</main>
+			<Main dishes={items}/>
 		</>
 	);
 }
