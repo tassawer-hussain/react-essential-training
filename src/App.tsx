@@ -23,11 +23,14 @@ const dishObjects = items.map((dish, index) => ({
 	title: dish,
 }));
 
-function Main({ dishes }: { dishes: { id: number; title: string }[] }) {
+function Main({ dishes, openStatus, onStatus }: { dishes: { id: number; title: string }[], openStatus: boolean, onStatus: (status: boolean) => void }) {
 	return (
 		<>
 			<div>
-				<h2>Welcome to this beautiful restaurant!</h2>
+				<button onClick={() => onStatus(true)}>
+					I want to be open
+				</button>
+				<h2>Welcome to this beautiful restaurant! { openStatus ? "Open" : "Closed" }</h2>
 			</div>
 			<main>
 				<img
@@ -57,7 +60,11 @@ function App() {
 			<h1>The restaurant is currently {status ? "Open" : "Closed"}.</h1>
 			<button onClick={() => setStatus(!status)}>{status ? "Close" : "Open"} Restaurant</button>
 			<Header name="Alex" year={new Date().getFullYear()} />
-			<Main dishes={dishObjects} />
+			<Main
+				dishes={dishObjects}
+				openStatus={status}
+				onStatus={setStatus}
+				/>
 		</>
 	);
 }
