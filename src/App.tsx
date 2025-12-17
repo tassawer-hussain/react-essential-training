@@ -17,12 +17,17 @@ const items = [
 	"Minestrones Soup",
 ];
 
+const dishObjects = items.map((dish, index) => ({
+	id: index,
+	title: dish,
+}));
 
-function Main( { dishes }: { dishes: string[] } ) {
+
+function Main( { dishes }: { dishes: { id: number, title: string }[] } ) {
 	return (
 		<ul>
-			{dishes.map((dish, index) => (
-				<li style={{ listStyleType: "none" }} key={index}>{dish}</li>
+			{dishes.map((dish) => (
+				<li style={{ listStyleType: "none" }} key={dish.id}>{dish.title}</li>
 			))}
 		</ul>
 	)
@@ -32,7 +37,7 @@ function App() {
 	return (
 		<>
 			<Header name="Alex" year={new Date().getFullYear()} />
-			<Main dishes={items}/>
+			<Main dishes={dishObjects}/>
 		</>
 	);
 }
