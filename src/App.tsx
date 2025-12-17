@@ -24,22 +24,27 @@ const dishObjects = items.map((dish, index) => ({
 
 function Main({ dishes }: { dishes: { id: number; title: string }[] }) {
 	return (
-		<main>
-			<img
-				src={chef}
-				// src="https://placehold.co/300"
-				alt="chef"
-				height={300}
-				style={{ borderRadius: "50%", margin: "10px" }}
-			/>
-			<ul>
-				{dishes.map((dish) => (
-					<li style={{ listStyleType: "none" }} key={dish.id}>
-						{dish.title}
-					</li>
-				))}
-			</ul>
-		</main>
+		<>
+			<div>
+				<h2>Welcome to this beautiful restaurant!</h2>
+			</div>
+			<main>
+				<img
+					src={chef}
+					// src="https://placehold.co/300"
+					alt="chef"
+					height={300}
+					style={{ borderRadius: "50%", margin: "10px" }}
+				/>
+				<ul>
+					{dishes.map((dish) => (
+						<li style={{ listStyleType: "none" }} key={dish.id}>
+							{dish.title}
+						</li>
+					))}
+				</ul>
+			</main>
+		</>
 	);
 }
 
