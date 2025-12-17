@@ -1,14 +1,14 @@
 import "./App.css";
+import chef from "./images/chef.jpg";
 
-function Header( { name, year }: { name: string, year: number } ) {
+function Header({ name, year }: { name: string; year: number }) {
 	return (
 		<header>
 			<h1>{name}'s Kitchen!!</h1>
 			<p>Copyrights {year}</p>
 		</header>
-	)
+	);
 }
-
 
 const items = [
 	"Macroni and Cheese",
@@ -22,22 +22,32 @@ const dishObjects = items.map((dish, index) => ({
 	title: dish,
 }));
 
-
-function Main( { dishes }: { dishes: { id: number, title: string }[] } ) {
+function Main({ dishes }: { dishes: { id: number; title: string }[] }) {
 	return (
-		<ul>
-			{dishes.map((dish) => (
-				<li style={{ listStyleType: "none" }} key={dish.id}>{dish.title}</li>
-			))}
-		</ul>
-	)
+		<main>
+			<img
+				src={chef}
+				// src="https://placehold.co/300"
+				alt="chef"
+				height={300}
+				style={{ borderRadius: "50%", margin: "10px" }}
+			/>
+			<ul>
+				{dishes.map((dish) => (
+					<li style={{ listStyleType: "none" }} key={dish.id}>
+						{dish.title}
+					</li>
+				))}
+			</ul>
+		</main>
+	);
 }
 
 function App() {
 	return (
 		<>
 			<Header name="Alex" year={new Date().getFullYear()} />
-			<Main dishes={dishObjects}/>
+			<Main dishes={dishObjects} />
 		</>
 	);
 }
